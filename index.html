@@ -687,19 +687,19 @@ $$('[data-seg]').forEach(sg=>{const bar=$('i',sg);$$('a',sg).forEach(a=>{if(!a.q
 (()=>{const r=$('#pay .pt2');if(r&&!$('#pay .pt-tip')){const t=document.createElement('div');t.className='pt-tip';t.innerHTML='보유한 <b>3,500P</b>를 이번 결제에 모두 쓸 수 있어요';r.after(t)}})();
 // 당겨서 새로고침: 맨 위에서 끌어내리면 ㅈ 처마 곡선이 솟아오르고, 놓으면 꼭짓점이 출렁이며 새로고침
 ['home','shows','tickets'].forEach(id=>{const sc=scr(id),vw=sc&&$('.vw',sc);if(!vw)return;
- const pr=document.createElement('div');pr.className='ptr';pr.innerHTML='<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path/></svg>';sc.appendChild(pr);const path=pr.querySelector('path');
+ const pr=document.createElement('div');pr.className='ptr';pr.innerHTML='<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path/></svg>';sc.appendChild(pr);const path=pr.querySelector('path');path.setAttribute('pathLength','1');path.style.strokeDasharray='1';path.style.strokeDashoffset='1';
  // 로고 ㅈ 어깨 곡선(M0 20C26 20 46 15 48.4 2.4Q50 0 51.6 2.4C54 15 74 20 100 20)을 높이 h(0~1)만큼 세움
  const Y=v=>(20-(20-v)*hh).toFixed(2);let hh=0;
  const draw=h=>{hh=Math.max(0,h);path.setAttribute('d',`M0 20C26 20 46 ${Y(15)} 48.4 ${Y(2.4)}Q50 ${Y(0)} 51.6 ${Y(2.4)}C54 ${Y(15)} 74 20 100 20`)};
  let y0=null,x0=0,dy=0,pull=false,busy=false;const E='cubic-bezier(.32,.72,0,1)';
- const back=()=>{vw.style.transition=`transform .7s ${E}`;vw.style.transform='';pr.style.transition=`opacity .5s`;pr.style.opacity=0;setTimeout(()=>{vw.style.transition='';draw(0)},700)};
+ const back=()=>{vw.style.transition=`transform .7s ${E}`;vw.style.transform='';pr.style.transition=`opacity .5s`;pr.style.opacity=0;setTimeout(()=>{vw.style.transition='';draw(0);path.style.strokeDashoffset='1'},700)};
  vw.addEventListener('pointerdown',e=>{if(busy||vw.scrollTop>0||e.target.closest('[data-drag],.strip,.v6car,.gch'))return;y0=e.clientY;x0=e.clientX;dy=0;pull=false});
  vw.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(!pull){if(d>8&&Math.abs(d)>Math.abs(e.clientX-x0)){pull=true;vw.setPointerCapture(e.pointerId)}else if(d<-4){y0=null;return}else return}
-  dy=Math.max(0,d);vw.style.transition='none';vw.style.transform=`translateY(${dy*.55}px)`;pr.style.transition='none';pr.style.opacity=Math.min(1,dy/60);draw(Math.min(1,dy/150))});
+  dy=Math.max(0,d);vw.style.transition='none';vw.style.transform=`translateY(${dy*.55}px)`;pr.style.transition='none';pr.style.opacity=Math.min(1,dy/40);draw(1);path.style.strokeDashoffset=String(1-Math.min(1,dy/130))});
  vw.addEventListener('pointerup',()=>{if(y0==null)return;y0=null;if(!pull)return;
   vw.addEventListener('click',ev=>{ev.stopPropagation();ev.preventDefault()},{capture:true,once:true});setTimeout(()=>pull=false,0);
   if(dy<130){back();return}
-  busy=true;vw.style.transition=`transform .5s ${E}`;vw.style.transform='translateY(84px)';
+  busy=true;vw.style.transition=`transform .5s ${E}`;vw.style.transform='translateY(84px)';path.style.strokeDashoffset='0';
   const t0=performance.now();(function bob(t){const k=(t-t0)/1100;if(k<1){draw(.55+.45*Math.abs(Math.cos(k*Math.PI*2)));requestAnimationFrame(bob)}else{draw(1);
    $$('.v61c,.dr,.pg,.mtk',vw).forEach((c,i)=>c.animate([{opacity:.3,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:600,delay:i*40,easing:E}));back();busy=false}})(t0)});
 });
