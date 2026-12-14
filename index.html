@@ -583,12 +583,12 @@ function playIntro(){layout();const drop=(G.top+G.lh)/G.u+200;   // 화면 위 �
   T.push(setTimeout(openCurtain,tEnd+1000))}
 // 로고 완성 뒤: 검정으로 먼저 → 페이드 (막이 위로 걷히던 것 → 사용자 요청으로 교체, 12-14)
 function openCurtain(){if(gone)return;gone=true;scr('onboard').hidden=false;const sm=$('.intro small');if(sm)sm.style.opacity=0;
-  // 1) 로고만 먼저 사라져 화면이 완전히 검정 → 2) 검정 화면이 페이드되며 앱으로 전환
-  ($('.intro video.drop')||zl).animate([{opacity:1},{opacity:0}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  T.push(setTimeout(()=>{intro.classList.add('out');setTimeout(()=>intro.remove(),1900)},950))}
+  // (12-14 느리게: 모션 끝 0.7초 머문 뒤 로고 1.6초 페이드, 검정 0.4초 유지 후 1.8초 앱 전환) 1) 로고만 먼저 사라져 화면이 완전히 검정 → 2) 검정 화면이 페이드되며 앱으로 전환
+  ($('.intro video.drop')||zl).animate([{opacity:1},{opacity:0}],{duration:1600,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'});
+  T.push(setTimeout(()=>{intro.classList.add('out');setTimeout(()=>intro.remove(),1900)},2000))}
 // 눌러서 넘기기: 바로 페이드
 function endIntro(){if(gone)return;gone=true;T.forEach(clearTimeout);scr('onboard').hidden=false;intro.classList.add('out');setTimeout(()=>intro.remove(),1900)}
-const dv=$('.intro video.drop');let dvDone=false;const dvEnd=()=>{if(dvDone)return;dvDone=true;T.push(setTimeout(openCurtain,250))};
+const dv=$('.intro video.drop');let dvDone=false;const dvEnd=()=>{if(dvDone)return;dvDone=true;T.push(setTimeout(openCurtain,700))};
 if(dv){zl.style.display='none';dv.muted=true;dv.onended=dvEnd;T.push(setTimeout(dvEnd,8000));const pr=dv.play();if(pr&&pr.catch)pr.catch(()=>{dv.remove();zl.style.display='';playIntro()})}else playIntro();
 intro.onclick=endIntro;
 // 오른쪽 안내의 바로가기
