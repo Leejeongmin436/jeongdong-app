@@ -240,7 +240,7 @@ a,.v61c,.dr,.tc,.li,.rd,.pg,.qk,.seat,.bk-s a,.strip span{cursor:pointer;-webkit
 .intro .zl{position:absolute;z-index:3;will-change:transform;pointer-events:none}
 .intro .cur{display:none;position:absolute;inset:0;z-index:2;background:#000;pointer-events:none;transform-origin:50% 0;-webkit-mask:linear-gradient(#000 0 0),var(--logo) var(--mp)/var(--ms) no-repeat;-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0),var(--logo) var(--mp)/var(--ms) no-repeat;mask-composite:exclude}.intro .zl svg{width:100%!important;height:100%!important}
 .intro video,.intro .tint{transition:opacity .25s}
-.intro video.drop{left:0;top:0;width:100%;height:100%;transform:none;filter:none;object-fit:cover;z-index:3}
+.intro video.drop{left:0;top:0;width:100%;height:100%;transform:none;filter:none;object-fit:cover;z-index:3}/* 12-14 첫 인트로 로고 80%로 (영상·JS 낙하 둘 다; scale 속성이라 transform 애니메이션과 안 겹침) */.intro video.drop,.intro .zl{scale:.8}
 .intro small{position:absolute;bottom:40px;font-size:12px;color:#777;letter-spacing:.1em}
 .intro.out{opacity:0;pointer-events:none}
 
